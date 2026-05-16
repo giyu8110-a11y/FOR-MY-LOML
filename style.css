@@ -1,0 +1,235 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffc2d1,#ffe5ec);
+    position:relative;
+}
+
+/* Animated Background Glow */
+body::before{
+    content:'';
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:rgba(255,255,255,0.2);
+    border-radius:50%;
+    filter:blur(100px);
+    animation:glow 8s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        transform:translate(-100px,-50px);
+    }
+    to{
+        transform:translate(100px,50px);
+    }
+}
+
+/* Floating Hearts */
+.hearts span{
+    position:absolute;
+    font-size:25px;
+    color:#ff4f81;
+    animation:float 10s linear infinite;
+    opacity:0.6;
+}
+
+.hearts span:nth-child(1){ left:10%; animation-delay:0s; }
+.hearts span:nth-child(2){ left:25%; animation-delay:2s; }
+.hearts span:nth-child(3){ left:40%; animation-delay:4s; }
+.hearts span:nth-child(4){ left:60%; animation-delay:1s; }
+.hearts span:nth-child(5){ left:75%; animation-delay:3s; }
+.hearts span:nth-child(6){ left:90%; animation-delay:5s; }
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    50%{
+        opacity:0.7;
+    }
+    100%{
+        transform:translateY(-100px) scale(1.2);
+        opacity:0;
+    }
+}
+
+.container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+    z-index:2;
+}
+
+/* Bouquet */
+/* Bouquet Main Container */
+.bouquet {
+    position: relative;
+    margin-bottom: 20px;
+    animation: floatBouquet 4s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Flex wrapper for the items */
+.flowers-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Adjust spacing between flowers here */
+    padding-top: 35px; /* Creates room for the top of the pseudo-element petals */
+}
+
+/* Individual Flower + Stem unit */
+.flower-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Flowers base (centered over the stem now) */
+.flower {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    position: absolute;
+    top: -20px; /* Pushes the flower head slightly above the stem start */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    z-index: 2;
+}
+
+/* Colors - Removed hardcoded 'left' values */
+.red   { background: #ff1744; }
+.pink  { background: #ff4f81; }
+.white { background: #fff; }
+.rose  { background: #ff85a2; }
+
+/* Petals creation using pseudo elements */
+.flower::before,
+.flower::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: inherit;
+}
+.flower::before { top: -35px; left: 0; }
+.flower::after  { left: -35px; top: 0; }
+
+/* Stems */
+.stem {
+    width: 6px;
+    height: 120px;
+    background: #2e7d32;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+/* Ribbon (Sits on top of the stems horizontally centered) */
+.ribbon {
+    width: 190px;
+    height: 30px;
+    background: #d81b60;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0px; /* Positions it nicely on the lower half of the stems */
+    z-index: 3;   /* Keeps ribbon on top of the stems */
+}
+
+/* Card */
+.card{
+    width:340px;
+    height:340px;
+    perspective:1200px;
+    cursor:pointer;
+}
+
+.card-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform 1s;
+}
+
+.card.open .card-inner{
+    transform:rotateY(180deg);
+}
+
+.card-front,
+.card-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:25px;
+    backface-visibility:hidden;
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+    overflow:hidden;
+}
+
+/* Front */
+.card-front{
+    background:linear-gradient(135deg,#ff85a2,#ffc2d1);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+.card-front h2{
+    font-size:2rem;
+    margin-bottom:10px;
+    font-family:'Great Vibes', cursive;
+}
+
+.card-front p{
+    font-size:1rem;
+    letter-spacing:2px;
+}
+
+/* Back */
+.card-back{
+    background:white;
+    transform:rotateY(180deg);
+    padding:30px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:15px;
+}
+
+.card-back h1{
+    font-family:'Great Vibes', cursive;
+    color:#ff4f81;
+    font-size:2.5rem;
+}
+
+.card-back p{
+    color:#555;
+    line-height:1.6;
+    font-size:0.95rem;
+}
+
+.card-back span{
+    color:#ff4f81;
+    font-weight:bold;
+    margin-top:10px;
+}
